@@ -1,0 +1,14 @@
+{
+ "model": "xai/grok-imagine-image-2.0",
+ "defaults": {
+  "aspect_ratio": "16:9",
+  "resolution": "2k",
+  "quality": "medium"
+ },
+ "images": [
+  {
+   "id": "illu-grok",
+   "prompt": "Wide flat vector illustration for a website hero banner, modern corporate editorial style like a clean agritech landing page, simple geometric shapes, smooth flat colors, no gradients, no outlines, subtle texture-free. Limited palette: deep forest green #1d4434, leaf green #5f9b3c, lime #a9c23f, warm yellow #f9e000, terracotta red earth #c8643b, cream #f7f3e8, and a very pale sage sky #eef2e3. COMPOSITION: the entire upper-left half of the image is EMPTY plain pale sage sky #eef2e3 with nothing in it (space reserved for a headline). The scene occupies the bottom 45% across the full width and rises higher only on the right third. From left to right: rolling green Burundi hills with terraced fields, banana trees and a small farmer with a hoe; a red-earth road winding through; a small cream collection warehouse with a corrugated roof and stacked crates of bananas and tomatoes; in the center-right, a large friendly Burundian man in a dark green polo shirt and cap holding a tablet, shown from the waist up, the tallest element; behind him a floating simple app card with a banana icon and check marks; a white delivery truck loaded with yellow crates of produce driving to the right; at the far right a small city shopfront with an awning and fruit displayed, and a shopkeeper. A few soft white clouds high on the right. Bottom edge is flat. No text, no letters, no logos, no words anywhere."
+  }
+ ]
+}

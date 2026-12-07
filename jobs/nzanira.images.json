@@ -1,0 +1,22 @@
+{
+  "model": "higgsfield-ai/soul/v2/standard",
+  "defaults": { "aspect_ratio": "3:4", "resolution": "1080p", "batch_size": 1 },
+  "images": [
+    { "id": "hero", "aspect_ratio": "16:9",
+      "prompt": "Wide cinematic documentary photograph, Burundi highlands at golden hour: terraced green hills and banana plantations, a Burundian farmer in his forties in a work shirt and rubber boots carries a large bunch of green bananas on his shoulder along a red-earth path, wooden produce crates stacked beside the path ready for collection, warm low sun, soft haze over the hills, deep greens and warm amber, realistic, 35mm, natural colors. No text, no logos." },
+    { "id": "agricultrice",
+      "prompt": "Editorial documentary portrait, a Burundian woman farmer in her thirties wearing a green wax-print headwrap and work clothes, standing in her lush vegetable field holding a wooden crate full of fresh tomatoes and cabbages, proud calm smile, looking at camera, banana trees and green hills softly blurred behind, warm morning light, realistic, 85mm, shallow depth of field. No text, no logos." },
+    { "id": "detaillant",
+      "prompt": "Editorial documentary portrait, a Burundian shopkeeper in his late thirties standing in his small neighborhood grocery shop in Bujumbura, shelves and wooden crates of fresh bananas, onions, potatoes and tomatoes around him, holding a delivery note and a smartphone, confident friendly smile, looking at camera, warm daylight from the street, realistic, 50mm, shallow depth of field. No text, no logos." },
+    { "id": "pesee",
+      "prompt": "Documentary photograph at a rural produce collection point in Burundi: a farmer places a bunch of green bananas on a large hanging scale while a young collection agent in a dark green polo shirt records the weight on a tablet, wooden crates around, open shed with corrugated roof, warm late afternoon light, honest and professional atmosphere, realistic, 35mm. No text, no logos, no brand names." },
+    { "id": "camion", "aspect_ratio": "16:9",
+      "prompt": "Cinematic wide documentary photograph, a small white delivery truck loaded with stacked wooden crates of bananas, tomatoes and cabbages drives along a winding red-earth road through green Burundian hills, early morning mist, soft golden light, realistic, 35mm, natural colors. No text, no logos, no license plate text." },
+    { "id": "tri",
+      "prompt": "Close-up documentary photograph, hands of workers in a clean packing shed sorting and grading ripe red tomatoes into wooden crates by size, one worker wearing a dark green apron, natural light from a large open door, focus on hands and produce, quality control atmosphere, realistic, 50mm, shallow depth of field. No text, no logos." },
+    { "id": "produits", "aspect_ratio": "16:9",
+      "prompt": "Overhead flat-lay photograph on woven sisal mats: piles of fresh green and yellow bananas, potatoes, red onions, ripe tomatoes, green cabbages, mangoes and a halved watermelon, arranged in generous natural groups like an East African market, soft diffuse daylight, rich natural colors, realistic, high detail. No text, no labels, no logos." },
+    { "id": "livraison",
+      "prompt": "Documentary photograph in a Bujumbura street, a delivery worker in a dark green polo shirt hands a wooden crate of fresh bananas and mangoes to a smiling woman shopkeeper at the door of her small shop, the small delivery truck partly visible behind, warm late morning light, realistic, 35mm, shallow depth of field. No text, no logos, no brand names." }
+  ]
+}

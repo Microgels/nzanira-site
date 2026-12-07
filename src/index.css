@@ -1,0 +1,160 @@
+@import "./fonts.css";
+@import "tailwindcss";
+
+@theme {
+  --color-foret: #14532d;
+  --color-foret-900: #0c3a1e;
+  --color-feuille: #16a34a;
+  --color-papier: #f8fafc;
+  --color-ambre: #fbbf24;
+  --color-encre: #10241a;
+  --color-mousse: #4b6355;
+  --color-trait: #d9e2dc;
+
+  --color-nuit: #0f2e2b;
+  --color-sapin: #1b4642;
+  --color-sarcelle: #005a54;
+  --color-creme: #faf7ef;
+  --color-sable: #f0ede5;
+  --color-beurre: #e8d87a;
+  --color-menthe: #d0e8dc;
+  --color-texte: #242725;
+
+  /* Hero, d'après Local Line */
+  --color-ll: #3b6c4a;
+  --color-ll-creme: #faf9f7;
+  --color-jaune: #f9e000;
+  /* Reste de la page, d'après Complete Farmer */
+  --color-cf: #36b24a; /* vert vif : surfaces et boutons (texte foncé dessus) */
+  --color-cf-texte: #1e7b33; /* vert lisible pour le texte et les contours (5,3:1 sur blanc) */
+  --color-cf-fonce: #00554a;
+  --color-cf-nuit: #002d2b;
+  --color-cf-menthe: #f4fcec;
+  --color-cf-gris: #edf0e6;
+  --color-cf-pierre: #e1e4da;
+  --color-cf-encre: #161d14;
+  --color-cf-muet: #525c4e;
+
+  --font-serif: "Lora", Georgia, serif;
+  --font-titre: "Outfit", Georgia, ui-sans-serif, system-ui, sans-serif;
+  --font-texte: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-sortie: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-texte);
+  color: var(--color-encre);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body { background: #fff; color: var(--color-cf-encre); }
+
+.titre {
+  font-family: var(--font-titre);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+::selection { background: var(--color-beurre); color: var(--color-texte); }
+
+:focus-visible { outline: 2px solid var(--color-cf-texte); outline-offset: 3px; }
+
+/* Le trait de marqueur ambre : tracé une fois quand il entre dans l'écran. */
+.marqueur { white-space: nowrap; }
+.marqueur svg { display: none !important; }
+.marqueur svg {
+  position: absolute; left: -2%; bottom: -0.12em; width: 104%; height: 0.32em;
+  overflow: visible; pointer-events: none;
+}
+.marqueur path {
+  fill: none; stroke: var(--color-ambre); stroke-width: 7; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 900ms var(--ease-sortie) 200ms;
+}
+.marqueur.vu path { stroke-dashoffset: 0; }
+
+/* Hairline sur fond forêt */
+.etal {
+  --hairline-plate: #14532d;
+  --hairline-hi: #fbbf24;
+  --hairline-edge: rgba(248, 250, 252, 0.92);
+  --hairline-mid: rgba(248, 250, 252, 0.58);
+  --hairline-lo: rgba(248, 250, 252, 0.3);
+  --hairline-stroke: 1.4;
+}
+
+/* Version épurée : plus de trame, de grain ni de coupe biseautée. */
+.biseau { border-radius: 20px; overflow: hidden; }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .plus { transform: rotate(45deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueur path { transition: none; stroke-dashoffset: 0; }
+}
+
+/* En-tête fixe : les ancres ne passent pas dessous. */
+html { scroll-behavior: smooth; scroll-padding-top: 125px; }
+
+/* Entrée du texte du hero, en cascade. */
+@keyframes apparait { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.apparait { animation: apparait 900ms var(--ease-sortie) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .apparait { animation: none; }
+}
+
+.serif { font-family: var(--font-serif); }
+
+/* Bande « Produits échangés » : défilement continu, fondu aux bords, pause au survol. */
+.defile { -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+.defile-piste { animation: defile 40s linear infinite; }
+.defile:hover .defile-piste { animation-play-state: paused; }
+@keyframes defile { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .defile { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .defile-piste { animation: none; }
+}
+
+/* Focus lisible sur les fonds sombres du hero et de la bande verte. */
+section[aria-label="Présentation"] :focus-visible,
+header .bg-ll :focus-visible { outline-color: #fff; }
+
+/* Hero : la route jaune qui relie le champ au commerce, en passant par NZANIRA. */
+.trajet {
+  background-image: linear-gradient(90deg, rgba(249, 224, 0, .9) 50%, transparent 50%);
+  background-size: 12px 2px;
+}
+.trajet-point {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: #f9e000;
+  animation: trajet 3.2s cubic-bezier(.6, 0, .4, 1) infinite;
+}
+.trajet-retour .trajet-point { animation-delay: 1.6s; }
+@keyframes trajet {
+  0% { left: 0; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: calc(100% - 10px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trajet-point { animation: none; }
+  .trajet-point { left: calc(50% - 5px); }
+}
+
+/* Place pour la barre d’onglets mobile du header (façon Nile). */
+@media (max-width: 1023px) { body { padding-bottom: 64px; } }
